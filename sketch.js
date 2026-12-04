@@ -1,29 +1,29 @@
 const r = require("raylib");
 
-function running() {
-    return !r.WindowShouldClose();
-}
+const running = () => !r.WindowShouldClose();
 
-function setup() {
-    // prepare the sketch
-}
+const setup = () => {
+    const screen = { width: 1000, height: 1000, fps: 60, title: "Othello" };
 
-function update() {
-    // change the state
-}
+    r.SetTraceLogLevel(r.LOG_NONE);
+    r.InitWindow(screen.width, screen.height, screen.title);
+    r.SetTargetFPS(screen.fps);
+    r.InitAudioDevice();
 
-function draw() {
-    // draw the current state
-}
-
-function teardown() {
-    r.CloseWindow();
-}
-
-module.exports = {
-    running,
-    setup,
-    update,
-    draw,
-    teardown,
+    return { screen };
 };
+
+const update = (world) => { };
+
+const draw = (world) => {
+    r.BeginDrawing();
+    r.ClearBackground(r.WHITE);
+
+    r.DrawRectangle(100, 100, 100, 100, r.GREEN);
+
+    r.EndDrawing();
+};
+
+const teardown = () => r.CloseWindow();
+
+module.exports = { running, setup, update, draw, teardown, };

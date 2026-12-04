@@ -1,16 +1,16 @@
 const sketch = require("./sketch");
 
-function loop() {
+const loop = (world) => {
     while (sketch.running()) {
-        sketch.update();
-        sketch.draw();
+        sketch.update(world);
+        sketch.draw(world);
     }
-}
+};
 
-function main() {
-    sketch.setup();
-    loop();
+const main = () => {
+    const world = sketch.setup();
+    loop(world);
     sketch.teardown();
-}
+};
 
 main();
