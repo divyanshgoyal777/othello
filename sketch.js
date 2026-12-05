@@ -1,23 +1,29 @@
 const r = require("raylib");
 const { createGrid, drawBoard, drawDiscs } = require("./game/board");
 const { getClickedCell } = require("./game/input");
+const {
+  isValidMove,
+  makeMove,
+  manageTurn,
+  hasValidMove,
+} = require("./game/logic/gameLogic");
 
 const running = () => !r.WindowShouldClose();
 
 const setup = () => {
   const screen = { width: 1000, height: 1000, fps: 60, title: "Othello" };
-  const board = { rows: 8, cols: 8, margin: 50 };
+  const board = { rows: 8, cols: 8, margin: 100 };
   const players = { black: 1, white: 2 };
   const empty = 0;
   const directions = [
-    { row: -1, col: -1 }, // top left
-    { row: -1, col: 0 }, // top
-    { row: -1, col: 1 }, // top right
-    { row: 0, col: -1 }, // left
-    { row: 0, col: 1 }, // right
-    { row: 1, col: -1 }, // bottom left
-    { row: 1, col: 0 }, // bottom
-    { row: 1, col: 1 }, // bottom right
+    { row: -1, col: -1 },
+    { row: -1, col: 0 },
+    { row: -1, col: 1 },
+    { row: 0, col: -1 },
+    { row: 0, col: 1 },
+    { row: 1, col: -1 },
+    { row: 1, col: 0 },
+    { row: 1, col: 1 },
   ];
 
   board.cellSize = Math.floor(
@@ -48,9 +54,27 @@ const setup = () => {
     grid,
     currentPlayer: players.black,
     gameOver: false,
+    hasPlayed: false,
   };
 
   return { screen, board, discRadius, players, empty, directions, state };
+};
+
+const update = (world) => {
+  const { empty, directions, state } = world;
+  const position = getClickedCell(world.board);
+
+  if (position === null || state.gameOver) return;
+
+  if (isValidMove(state, position, directions, empty)) {
+    state.hasPlayed = makeMove(state, position, directions, empty);
+  }
+
+  if (state.hasPlayed || !hasValidMove(world)) {
+    const turn = manageTurn(world, position);
+    state.gameOver = turn.gameOver;
+    state.hasPlayed = false;
+  }
 };
 
 const draw = (world) => {
@@ -64,11 +88,6 @@ const draw = (world) => {
   drawDiscs(board, state.grid, discRadius, empty, players);
 
   r.EndDrawing();
-};
-
-const update = (world) => {
-  const cell = getClickedCell(world.board);
-  if (cell !== null) console.log(cell);
 };
 
 const teardown = () => r.CloseWindow();

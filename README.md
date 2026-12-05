@@ -40,7 +40,7 @@
 - Mouse click → Place a disc
 - Restart button → Restart the game
 
-  **Tech Stack**
+**Tech Stack**
 
 - JavaScript
 - Raylib

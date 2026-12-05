@@ -1,4 +1,4 @@
-const { getFlippableDiscs } = require("./gameLogic");
+const { getFlippableDiscs } = require("./directionLogic");
 
 const isValidMove = (state, position, directions, empty) => {
   const { row, col } = position;
@@ -16,12 +16,14 @@ const makeMove = (state, position, directions, empty) => {
   const { grid, currentPlayer } = state;
   const { row, col } = position;
 
-  if (isValidMove(state, position, directions, empty)) {
-    const flippableDiscs = getFlippableDiscs(state, position, directions);
+  if (!isValidMove(state, position, directions, empty)) return false;
 
-    grid[row][col] = currentPlayer;
-    flipDiscs(flippableDiscs, state);
-  }
+  const flippableDiscs = getFlippableDiscs(state, position, directions);
+
+  grid[row][col] = currentPlayer;
+  flipDiscs(flippableDiscs, state);
+
+  return true;
 };
 
 const flipDiscs = (flippableDiscs, state) => {
