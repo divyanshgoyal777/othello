@@ -4,25 +4,57 @@ const running = () => !r.WindowShouldClose();
 
 const setup = () => {
     const screen = { width: 1000, height: 1000, fps: 60, title: "Othello" };
+    const board = { rows: 8, cols: 8, margin: 50 };
+    const players = { black: 1, white: 2 };
+    const empty = 0;
+    const directions = [
+        { row: -1, col: -1 }, // top left
+        { row: -1, col: 0 }, // top
+        { row: -1, col: 1 }, // top right
+        { row: 0, col: -1 }, // left
+        { row: 0, col: 1 }, // right
+        { row: 1, col: -1 }, // bottom left
+        { row: 1, col: 0 }, // bottom
+        { row: 1, col: 1 } // bottom right
+    ];
+
+    board.cellSize = Math.floor(Math.min(screen.width - 2 * board.margin, screen.height - 2 * board.margin) / board.cols);
+    board.width = board.cellSize * board.cols;
+    board.height = board.cellSize * board.rows;
+    board.x = (screen.width - board.width) / 2;
+    board.y = (screen.height - board.height) / 2;
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.width, screen.height, screen.title);
     r.SetTargetFPS(screen.fps);
     r.InitAudioDevice();
 
-    return { screen };
-};
+    // const grid = createGrid(board.rows, board.cols, empty);
 
-const update = (world) => { };
+    // grid[3][3] = players.white;
+    // grid[3][4] = players.black;
+    // grid[4][3] = players.black;
+    // grid[4][4] = players.white;
+
+    const state = {
+        // grid,
+        currentPlayer: players.black,
+        gameOver: false
+    };
+
+    return { screen, board, players, empty, directions, state };
+};
 
 const draw = (world) => {
     r.BeginDrawing();
-    r.ClearBackground(r.WHITE);
+    r.ClearBackground(r.RAYWHITE);
 
     r.DrawRectangle(100, 100, 100, 100, r.GREEN);
 
     r.EndDrawing();
 };
+
+const update = (world) => { };
 
 const teardown = () => r.CloseWindow();
 
