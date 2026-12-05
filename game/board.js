@@ -13,7 +13,7 @@ const drawBoard = (board) => {
     }
   }
 
-  r.DrawRectangleLinesEx({ x: startX, y: startY, width, height }, 4, r.BLACK);
+  r.DrawRectangleLinesEx({ x: startX, y: startY, width, height }, 20, r.BLACK);
 };
 
 const createGrid = (rows, cols, empty) => {

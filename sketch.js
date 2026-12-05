@@ -57,6 +57,7 @@ const setup = () => {
     hasPlayed: false,
     isInvalidMove: false,
     placeDiscSound: r.LoadSound("./sounds/placeDisc.wav"),
+    invalidMoveSound: r.LoadSound("./sounds/invalidMove.wav"),
   };
 
   const gameState = {
@@ -69,7 +70,7 @@ const setup = () => {
   gameState.current = gameState.startScreen;
 
   const discs = {
-    discRadius: 35,
+    discRadius: 40,
     totalWhite: 32, // some maths needed
     totalBlack: 32,
   };

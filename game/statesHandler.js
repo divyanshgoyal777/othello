@@ -1,3 +1,4 @@
+const r = require("raylib");
 const {
   isValidMove,
   makeMove,
@@ -19,6 +20,7 @@ const handlePlayingState = (world, position) => {
     gameState.current = gameState.passTurn;
     game.isInvalidMove = false;
   } else {
+    r.PlaySound(game.invalidMoveSound);
     game.isInvalidMove = true;
   }
 };

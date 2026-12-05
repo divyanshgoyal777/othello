@@ -30,15 +30,15 @@ const drawDetails = (world) => {
     r.BLACK,
   );
   r.DrawText(
-    `Black:${world.discs.black}`,
+    `Black: ${world.discs.black}`,
     100,
     board.height + 150,
     40,
     r.BLACK,
   );
   r.DrawText(
-    `White:${world.discs.white}`,
-    1200,
+    `White: ${world.discs.white}`,
+    1150,
     board.height + 150,
     40,
     r.BLACK,
