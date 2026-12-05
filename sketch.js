@@ -56,6 +56,7 @@ const setup = () => {
     gameOver: false,
     hasPlayed: false,
     isInvalidMove: false,
+    placeDiscSound: r.LoadSound("./sounds/placeDisc.wav"),
   };
 
   const gameState = {

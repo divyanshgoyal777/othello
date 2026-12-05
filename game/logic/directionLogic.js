@@ -2,9 +2,10 @@ const isInsideBoard = (grid, row, col) => {
   return row < grid.length && row >= 0 && col < grid.length && col >= 0;
 };
 
-const checkDirection = (game, position, direction) => {
+const checkDirection = (game, position, direction, players) => {
   const { grid, currentPlayer } = game;
-  const opponent = currentPlayer === 1 ? 2 : 1;
+  const opponent =
+    currentPlayer === players.black ? players.white : players.black;
   const opponentDiscs = [];
 
   let row = position.row + direction.row;
@@ -26,11 +27,11 @@ const checkDirection = (game, position, direction) => {
   return [];
 };
 
-const getFlippableDiscs = (game, position, directions) => {
+const getFlippableDiscs = (game, position, directions, players) => {
   const flippableDiscs = [];
 
   for (const direction of directions) {
-    flippableDiscs.push(...checkDirection(game, position, direction));
+    flippableDiscs.push(...checkDirection(game, position, direction, players));
   }
 
   return flippableDiscs;

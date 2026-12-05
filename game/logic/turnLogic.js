@@ -12,6 +12,7 @@ const hasValidMove = (world, player) => {
           { row, col },
           directions,
           empty,
+          world.players,
         )
       )
         return true;
@@ -21,37 +22,29 @@ const hasValidMove = (world, player) => {
   return false;
 };
 
-const isGameOver = (world) => {
-  return !hasValidMove(world);
-};
-
 const manageTurn = (world) => {
   const { currentPlayer } = world.game;
   const { black, white } = world.players;
-
   const opponent = currentPlayer === black ? white : black;
-
   const opponentHasMove = hasValidMove(world, opponent);
 
   if (opponentHasMove) {
     world.game.currentPlayer = opponent;
-
-    return { nextPlayer: opponent, skipped: false, gameOver: false };
+    return;
   }
 
   const currentPlayerHasMove = hasValidMove(world, currentPlayer);
 
   if (currentPlayerHasMove) {
-    return { nextPlayer: currentPlayer, skipped: true, gameOver: false };
+    return;
   }
 
   world.game.gameOver = true;
 
-  return { nextPlayer: null, skipped: false, gameOver: true };
+  return;
 };
 
 module.exports = {
   hasValidMove,
   manageTurn,
-  isGameOver,
 };

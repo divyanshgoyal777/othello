@@ -1,24 +1,27 @@
+const r = require("raylib");
 const { getFlippableDiscs } = require("./directionLogic");
 
-const isValidMove = (game, position, directions, empty) => {
+const isValidMove = (game, position, directions, empty, players) => {
   const { row, col } = position;
 
   if (game.grid[row][col] !== empty) return false;
 
-  const flippableDiscs = getFlippableDiscs(game, position, directions);
+  const flippableDiscs = getFlippableDiscs(game, position, directions, players);
 
   return flippableDiscs.length > 0;
 };
 
-const makeMove = (game, position, directions, empty) => {
+const makeMove = (game, position, directions, empty, players) => {
   const { grid, currentPlayer } = game;
   const { row, col } = position;
 
-  if (!isValidMove(game, position, directions, empty)) return false;
+  if (!isValidMove(game, position, directions, empty, players)) return false;
 
-  const flippableDiscs = getFlippableDiscs(game, position, directions);
+  const flippableDiscs = getFlippableDiscs(game, position, directions, players);
 
   grid[row][col] = currentPlayer;
+  r.PlaySound(game.placeDiscSound);
+  game.placeDiscTime = r.GetTime();
   flipDiscs(flippableDiscs, game);
 
   return true;
