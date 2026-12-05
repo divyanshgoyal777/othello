@@ -1,4 +1,5 @@
 const r = require("raylib");
+let background = null;
 const { createGrid, drawBoard, drawDiscs } = require("./game/board");
 const {
   handlePlayingState,
@@ -42,6 +43,7 @@ const setup = () => {
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
   r.InitAudioDevice();
+  background = r.LoadTexture("./assets/background.png");
 
   const grid = createGrid(board.rows, board.cols, empty);
 
@@ -70,7 +72,7 @@ const setup = () => {
   gameState.current = gameState.startScreen;
 
   const discs = {
-    discRadius: 40,
+    discRadius: 35,
     totalWhite: 32, // some maths needed
     totalBlack: 32,
   };
@@ -118,6 +120,7 @@ const draw = (world) => {
 
   r.BeginDrawing();
   r.ClearBackground(r.RAYWHITE);
+  r.DrawTexture(background, 0, 0, r.WHITE);
 
   drawDiscsCollector(world);
   drawBoard(board);
@@ -127,6 +130,14 @@ const draw = (world) => {
   r.EndDrawing();
 };
 
-const teardown = () => r.CloseWindow();
+const teardown = () => {
+  if (background) {
+    r.UnloadTexture(background);
+    background = null;
+  }
+
+  r.CloseAudioDevice();
+  r.CloseWindow();
+};
 
 module.exports = { running, setup, update, draw, teardown };
