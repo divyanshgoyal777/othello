@@ -11,9 +11,11 @@
 **Board structure** : 8 X 8 grid
 
 **Disc** :
-- 2 types: black and white 
+
+- 2 types: black and white
 
 **Game Rules**
+
 - The game starts with 4 discs in the centre of the board(2 black & 2 white placed diagonally).
 - Players take turns placing one disc.
 - A move must capture at least one opponent's disc.
@@ -23,6 +25,7 @@
 - The player with the most discs wins.
 
 **Game Features**
+
 - 8×8 game board
 - Two-player gameplay
 - Valid move detection
@@ -33,9 +36,11 @@
 - Restart game option
 
 **Controls**
+
 - Mouse click → Place a disc
 - Restart button → Restart the game
 
- **Tech Stack**
+  **Tech Stack**
+
 - JavaScript
 - Raylib

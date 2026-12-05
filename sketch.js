@@ -1,5 +1,6 @@
 const r = require("raylib");
 const { createGrid, drawBoard, drawDiscs } = require("./game/board");
+const { getClickedCell } = require("./game/input");
 
 const running = () => !r.WindowShouldClose();
 
@@ -55,7 +56,7 @@ const setup = () => {
 const draw = (world) => {
   const { screen, board, discRadius, players, empty, directions, state } =
     world;
-  console.log(state.grid);
+
   r.BeginDrawing();
   r.ClearBackground(r.RAYWHITE);
 
@@ -65,7 +66,10 @@ const draw = (world) => {
   r.EndDrawing();
 };
 
-const update = (world) => {};
+const update = (world) => {
+  const cell = getClickedCell(world.board);
+  if (cell !== null) console.log(cell);
+};
 
 const teardown = () => r.CloseWindow();
 

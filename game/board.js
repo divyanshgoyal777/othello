@@ -42,18 +42,18 @@ const drawDiscs = (board, grid, discRadius, empty, players) => {
     ) {
       const cell = grid[rowIndex][columnIndex];
 
-      if (cell !== empty) {
-        const color = cell === white ? r.WHITE : r.BLACK;
-        const borderColor = cell === black ? r.WHITE : r.BLACK;
+      if (cell === empty) continue;
 
-        const center = {
-          x: columnIndex * cellSize + cellSize / 2 + startX,
-          y: rowIndex * cellSize + cellSize / 2 + startY,
-        };
+      const color = cell === white ? r.WHITE : r.BLACK;
+      const borderColor = cell === black ? r.WHITE : r.BLACK;
 
-        r.DrawCircleV(center, discRadius, color);
-        r.DrawCircleLines(center.x, center.y, discRadius, borderColor);
-      }
+      const center = {
+        x: columnIndex * cellSize + cellSize / 2 + startX,
+        y: rowIndex * cellSize + cellSize / 2 + startY,
+      };
+
+      r.DrawCircleV(center, discRadius, color);
+      r.DrawCircleLines(center.x, center.y, discRadius, borderColor);
     }
   }
 };
