@@ -1,5 +1,5 @@
-const countDiscs = (players, state) => {
-  const { grid } = state;
+const countDiscs = (players, game) => {
+  const { grid } = game;
   const { white, black } = players;
 
   let countWhite = 0;

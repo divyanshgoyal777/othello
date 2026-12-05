@@ -1,40 +1,39 @@
 const { getFlippableDiscs } = require("./directionLogic");
 
-const isValidMove = (state, position, directions, empty) => {
+const isValidMove = (game, position, directions, empty) => {
   const { row, col } = position;
 
-  if (state.grid[row][col] !== empty) return false;
+  if (game.grid[row][col] !== empty) return false;
 
-  const flippableDiscs = getFlippableDiscs(state, position, directions);
+  const flippableDiscs = getFlippableDiscs(game, position, directions);
 
-  if (flippableDiscs.length === 0) return false;
-
-  return true;
+  return flippableDiscs.length > 0;
 };
 
-const makeMove = (state, position, directions, empty) => {
-  const { grid, currentPlayer } = state;
+const makeMove = (game, position, directions, empty) => {
+  const { grid, currentPlayer } = game;
   const { row, col } = position;
 
-  if (!isValidMove(state, position, directions, empty)) return false;
+  if (!isValidMove(game, position, directions, empty)) return false;
 
-  const flippableDiscs = getFlippableDiscs(state, position, directions);
+  const flippableDiscs = getFlippableDiscs(game, position, directions);
 
   grid[row][col] = currentPlayer;
-  flipDiscs(flippableDiscs, state);
+  flipDiscs(flippableDiscs, game);
 
   return true;
 };
 
-const flipDiscs = (flippableDiscs, state) => {
-  const { grid, currentPlayer } = state;
+const flipDiscs = (flippableDiscs, game) => {
+  const { grid, currentPlayer } = game;
 
   for (const disc of flippableDiscs) {
     const { row, col } = disc;
 
     grid[row][col] = currentPlayer;
   }
-  return state;
+
+  return game;
 };
 
 module.exports = {

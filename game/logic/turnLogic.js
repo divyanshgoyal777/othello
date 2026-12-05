@@ -1,14 +1,14 @@
 const { isValidMove } = require("./moveLogic");
 
 const hasValidMove = (world, player) => {
-  const { grid } = world.state;
-  const { state, directions, empty } = world;
+  const { grid } = world.game;
+  const { game, directions, empty } = world;
 
   for (let row = 0; row < grid.length; row++) {
     for (let col = 0; col < grid[row].length; col++) {
       if (
         isValidMove(
-          { ...state, currentPlayer: player },
+          { ...game, currentPlayer: player },
           { row, col },
           directions,
           empty,
@@ -25,8 +25,8 @@ const isGameOver = (world) => {
   return !hasValidMove(world);
 };
 
-const manageTurn = (world, position) => {
-  const { currentPlayer } = world.state;
+const manageTurn = (world) => {
+  const { currentPlayer } = world.game;
   const { black, white } = world.players;
 
   const opponent = currentPlayer === black ? white : black;
@@ -34,7 +34,7 @@ const manageTurn = (world, position) => {
   const opponentHasMove = hasValidMove(world, opponent);
 
   if (opponentHasMove) {
-    world.state.currentPlayer = opponent;
+    world.game.currentPlayer = opponent;
 
     return { nextPlayer: opponent, skipped: false, gameOver: false };
   }
@@ -45,7 +45,7 @@ const manageTurn = (world, position) => {
     return { nextPlayer: currentPlayer, skipped: true, gameOver: false };
   }
 
-  world.state.gameOver = true;
+  world.game.gameOver = true;
 
   return { nextPlayer: null, skipped: false, gameOver: true };
 };
