@@ -12,7 +12,7 @@ const countDiscs = (players, game) => {
     }
   }
 
-  return { white: countWhite, black: countBlack };
+  return { countWhite, countBlack };
 };
 
 module.exports = {

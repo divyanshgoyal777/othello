@@ -1,16 +1,11 @@
 const r = require("raylib");
-const {
-  isValidMove,
-  makeMove,
-  manageTurn,
-  countDiscs,
-} = require("./logic/gameLogic");
+const { makeMove, manageTurn, countDiscs } = require("./logic/gameLogic");
 
 const updateDiscs = (game, players, discs) => {
   const count = countDiscs(players, game);
 
-  discs.blackScore = count.blackScore;
-  discs.whiteScore = count.whiteScore;
+  game.blackScore = count.countBlack;
+  game.whiteScore = count.countWhite;
   discs.blackRemaining = discs.totalBlack - discs.placedBlack;
   discs.whiteRemaining = discs.totalWhite - discs.placedWhite;
 };
