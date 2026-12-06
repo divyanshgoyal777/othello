@@ -1,5 +1,18 @@
 const r = require("raylib");
 
+const calcBoardConfig = (board, screen, verticalShift) => {
+  board.cellSize = Math.floor(
+    Math.min(
+      screen.width - 2 * board.margin,
+      screen.height - 2 * board.margin,
+    ) / board.cols,
+  );
+  board.width = board.cellSize * board.cols;
+  board.height = board.cellSize * board.rows;
+  board.x = (screen.width - board.width) / 2;
+  board.y = (screen.height - board.height) / 2 + verticalShift;
+};
+
 const drawBoard = (board) => {
   const { x: startX, y: startY, rows, cols, cellSize, width, height } = board;
 
@@ -55,6 +68,7 @@ const drawDiscs = (board, grid, discRadius, empty, players) => {
       const cell = grid[rowIndex][columnIndex];
 
       if (cell === empty) continue;
+
       const isWhite = cell === white;
       const color = isWhite ? r.WHITE : r.BLACK;
       const borderColor = isWhite
@@ -74,33 +88,8 @@ const drawDiscs = (board, grid, discRadius, empty, players) => {
       );
       r.DrawCircle(center.x, center.y, discRadius, borderColor);
       r.DrawCircle(center.x, center.y - 1, discRadius - 2, color);
-
-      for (let i = 0; i < 5; i++) {
-        const shadeRadius = discRadius - 5 - i * 2;
-
-        if (shadeRadius <= 0) break;
-
-        const shade = isWhite
-          ? r.Color(255, 255, 255, 18 - i * 2)
-          : r.Color(255, 255, 255, 15 - i * 2);
-
-        r.DrawCircle(center.x, center.y - 2, shadeRadius, shade);
-      }
-      r.DrawEllipse(
-        center.x - discRadius * 0.22,
-        center.y - discRadius * 0.32,
-        discRadius * 0.42,
-        discRadius * 0.19,
-        r.Color(255, 255, 255, isWhite ? 150 : 90),
-      );
-      r.DrawCircle(
-        center.x - discRadius * 0.35,
-        center.y - discRadius * 0.35,
-        discRadius * 0.07,
-        r.Color(255, 255, 255, 180),
-      );
     }
   }
 };
 
-module.exports = { drawBoard, createGrid, drawDiscs };
+module.exports = { calcBoardConfig, drawBoard, createGrid, drawDiscs };

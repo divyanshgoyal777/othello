@@ -1,13 +1,13 @@
 const r = require("raylib");
-let background = null;
-const { createGrid, drawBoard, drawDiscs } = require("./game/board");
+const { createGrid, calcBoardConfig } = require("./game/board");
 const {
   handlePlayingState,
   handlePassTurn,
   handleGameOver,
 } = require("./game/statesHandler");
 const { getClickedCell } = require("./game/input");
-const { drawDetails, drawDiscsCollector } = require("./game/gameUI");
+const { drawUI } = require("./game/gameUI");
+const { reset, setDefaultDiscs } = require("./game/logic/gameLogic");
 
 const running = () => !r.WindowShouldClose();
 
@@ -16,7 +16,6 @@ const setup = () => {
   const board = { rows: 8, cols: 8, margin: 100 };
   const players = { black: 1, white: 2 };
   const empty = 0;
-  const verticalShift = 30;
   const directions = [
     { row: -1, col: -1 },
     { row: -1, col: 0 },
@@ -28,29 +27,17 @@ const setup = () => {
     { row: 1, col: 1 },
   ];
 
-  board.cellSize = Math.floor(
-    Math.min(
-      screen.width - 2 * board.margin,
-      screen.height - 2 * board.margin,
-    ) / board.cols,
-  );
-  board.width = board.cellSize * board.cols;
-  board.height = board.cellSize * board.rows;
-  board.x = (screen.width - board.width) / 2;
-  board.y = (screen.height - board.height) / 2 + verticalShift;
+  calcBoardConfig(board, screen, 30);
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
   r.InitAudioDevice();
-  background = r.LoadTexture("./assets/background.png");
 
+  const background = r.LoadTexture("./assets/background.png");
   const grid = createGrid(board.rows, board.cols, empty);
 
-  grid[3][3] = players.white;
-  grid[3][4] = players.black;
-  grid[4][3] = players.black;
-  grid[4][4] = players.white;
+  setDefaultDiscs(grid, players);
 
   const game = {
     grid,
@@ -60,6 +47,8 @@ const setup = () => {
     isInvalidMove: false,
     placeDiscSound: r.LoadSound("./sounds/placeDisc.wav"),
     invalidMoveSound: r.LoadSound("./sounds/invalidMove.wav"),
+    blackScore: 2,
+    whiteScore: 2,
   };
 
   const gameState = {
@@ -75,8 +64,6 @@ const setup = () => {
     discRadius: 30,
     totalWhite: 32,
     totalBlack: 32,
-    black: 2,
-    white: 2,
     placedBlack: 2,
     placedWhite: 2,
   };
@@ -90,13 +77,17 @@ const setup = () => {
     game,
     discs,
     gameState,
+    background,
   };
 };
 
-const handleStates = (world) => {
+const update = (world) => {
   const { game, gameState } = world;
 
   const position = getClickedCell(world.board);
+  if (r.IsKeyPressed(r.KEY_R) && game.gameOver) {
+    reset(world);
+  }
 
   switch (gameState.current) {
     case gameState.startScreen:
@@ -108,7 +99,7 @@ const handleStates = (world) => {
       break;
 
     case gameState.passTurn:
-      handlePassTurn(world, position);
+      handlePassTurn(world);
       break;
 
     case gameState.gameOver:
@@ -117,24 +108,17 @@ const handleStates = (world) => {
   }
 };
 
-const update = (world) => handleStates(world);
-
 const draw = (world) => {
-  const { board, discs, players, empty, game } = world;
-
   r.BeginDrawing();
   r.ClearBackground(r.RAYWHITE);
-  r.DrawTexture(background, 0, 0, r.WHITE);
+  r.DrawTexture(world.background, 0, 0, r.WHITE);
 
-  drawDiscsCollector(world);
-  drawBoard(board);
-  drawDiscs(board, game.grid, discs.discRadius, empty, players);
-  drawDetails(world);
+  drawUI(world);
 
   r.EndDrawing();
 };
 
-const teardown = () => {
+const teardown = (background) => {
   if (background) {
     r.UnloadTexture(background);
     background = null;

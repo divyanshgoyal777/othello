@@ -13,15 +13,19 @@ const isValidMove = (game, position, directions, empty, players) => {
 
 const makeMove = (game, position, directions, empty, players) => {
   const { grid, currentPlayer } = game;
-  const { row, col } = position;
 
   if (!isValidMove(game, position, directions, empty, players)) return false;
+
+  const { row, col } = position;
 
   const flippableDiscs = getFlippableDiscs(game, position, directions, players);
 
   grid[row][col] = currentPlayer;
+
   r.PlaySound(game.placeDiscSound);
+
   game.placeDiscTime = r.GetTime();
+
   flipDiscs(flippableDiscs, game);
 
   return true;

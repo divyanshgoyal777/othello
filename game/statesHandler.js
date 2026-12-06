@@ -6,43 +6,42 @@ const {
   countDiscs,
 } = require("./logic/gameLogic");
 
-const updateDiscs = (world) => {
-  const { game, players, discs } = world;
-
+const updateDiscs = (game, players, discs) => {
   const count = countDiscs(players, game);
 
-  discs.black = count.black;
-  discs.white = count.white;
+  discs.blackScore = count.blackScore;
+  discs.whiteScore = count.whiteScore;
   discs.blackRemaining = discs.totalBlack - discs.placedBlack;
   discs.whiteRemaining = discs.totalWhite - discs.placedWhite;
+};
+
+const updatePlacedDiscs = (currentPlayer, players, discs) => {
+  if (currentPlayer === players.black) {
+    discs.placedBlack++;
+  } else {
+    discs.placedWhite++;
+  }
 };
 
 const handlePlayingState = (world, position) => {
   const { game, gameState, directions, empty, players, discs } = world;
 
-  updateDiscs(world);
+  updateDiscs(game, players, discs);
 
   if (position === null || game.gameOver) {
     return;
   }
 
-  if (isValidMove(game, position, directions, empty, players)) {
-    const currentPlayer = game.currentPlayer;
+  const currentPlayer = game.currentPlayer;
 
-    game.hasPlayed = makeMove(game, position, directions, empty, players);
+  game.hasPlayed = makeMove(game, position, directions, empty, players);
 
-    if (game.hasPlayed) {
-      if (currentPlayer === players.black) {
-        discs.placedBlack++;
-      } else {
-        discs.placedWhite++;
-      }
+  if (game.hasPlayed) {
+    updatePlacedDiscs(currentPlayer, players, discs);
+    updateDiscs(game, players, discs);
 
-      updateDiscs(world);
-
-      gameState.current = gameState.passTurn;
-      game.isInvalidMove = false;
-    }
+    gameState.current = gameState.passTurn;
+    game.isInvalidMove = false;
   } else {
     r.PlaySound(game.invalidMoveSound);
     game.isInvalidMove = true;
@@ -54,11 +53,11 @@ const handleGameOver = (game, gameState) => {
   gameState.current = gameState.startScreen;
 };
 
-const handlePassTurn = (world, position) => {
+const handlePassTurn = (world) => {
   const { game, gameState } = world;
 
   if (game.hasPlayed) {
-    manageTurn(world, position);
+    manageTurn(world);
     gameState.current = gameState.playing;
     game.hasPlayed = false;
   }
