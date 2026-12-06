@@ -72,9 +72,11 @@ const setup = () => {
   gameState.current = gameState.startScreen;
 
   const discs = {
-    discRadius: 35,
-    totalWhite: 32, // some maths needed
+    discRadius: 30,
+    totalWhite: 32,
     totalBlack: 32,
+    black: 2,
+    white: 2,
   };
 
   return {

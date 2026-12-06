@@ -6,17 +6,24 @@ const {
   countDiscs,
 } = require("./logic/gameLogic");
 
+const updateDiscs = (world) => {
+  const { game, players, discs } = world;
+
+  const count = countDiscs(players, game);
+
+  discs.black = count.black;
+  discs.white = count.white;
+};
+
 const handlePlayingState = (world, position) => {
   const { game, gameState, directions, empty, players } = world;
-  const count = countDiscs(world.players, game);
-
-  world.discs.white = count.white;
-  world.discs.black = count.black;
+  updateDiscs(world);
 
   if (position === null || game.gameOver) {
     gameState.current = gameState.startScreen;
   } else if (isValidMove(game, position, directions, empty, players)) {
     game.hasPlayed = makeMove(game, position, directions, empty, players);
+    updateDiscs(world);
     gameState.current = gameState.passTurn;
     game.isInvalidMove = false;
   } else {

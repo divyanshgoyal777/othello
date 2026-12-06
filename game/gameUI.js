@@ -49,25 +49,40 @@ const drawDetails = (world) => {
   }
 };
 
-const drawDiscStack = () => {
-  r.DrawRectangle(150, 247, 110, 7, r.WHITE);
-  r.DrawRectangle(150, 240, 110, 7, r.GRAY);
+const drawDiscStack = (x, y, count, color) => {
+  const discWidth = 110;
+  const discHeight = 20;
+  const gap = 2;
+
+  for (let i = 0; i < count; i++) {
+    const discY = y + i * (discHeight + gap);
+
+    r.DrawRectangle(x, discY, discWidth, discHeight, color);
+  }
 };
 
 const drawDiscsCollector = (world) => {
+  const { discs } = world;
+
   r.DrawRectangleRounded(
     { x: 135, y: 130, width: 250, height: 850 },
     2,
     50,
     r.BLACK,
   );
+
   r.DrawRectangleRounded(
     { x: 1015, y: 130, width: 250, height: 850 },
     2,
     50,
     r.BLACK,
   );
-  drawDiscStack();
+
+  const blackRemaining = discs.totalBlack - discs.black;
+  const whiteRemaining = discs.totalWhite - discs.white;
+
+  drawDiscStack(205, 247, blackRemaining, r.DARKGRAY);
+  drawDiscStack(1085, 247, whiteRemaining, r.WHITE);
 };
 
 module.exports = { drawResult, drawDetails, drawDiscStack, drawDiscsCollector };
