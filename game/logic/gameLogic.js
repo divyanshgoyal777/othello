@@ -1,3 +1,4 @@
+const { createGrid } = require("../board");
 const { checkDirection, getFlippableDiscs } = require("./directionLogic"); // vaishnavi
 const { isValidMove, makeMove } = require("./moveLogic"); // vaishnavi
 const { countDiscs } = require("./scoreLogic"); // divyansh
@@ -11,11 +12,11 @@ const setDefaultDiscs = (grid, players) => {
 };
 
 const reset = (world) => {
-  const { game, gameState, discs, board, empty, grid, players } = world;
+  const { game, gameState, discs, board, empty, players } = world;
 
   game.grid = createGrid(board.rows, board.cols, empty);
 
-  setDefaultDiscs(grid, players);
+  setDefaultDiscs(game.grid, players);
   game.currentPlayer = players.black;
   game.gameOver = false;
   game.hasPlayed = false;

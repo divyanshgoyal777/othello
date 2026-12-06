@@ -200,20 +200,24 @@ const drawCardTitle = (card) => {
 };
 
 const drawResult = (world) => {
-  const { black, white } = world.discs;
-  const isTied = black === white;
+  const { blackScore, whiteScore } = world.game;
+  const isTied = blackScore === whiteScore;
   const winner = isTied
     ? "It's a Tie!"
-    : black > white
+    : blackScore > whiteScore
       ? "Black Wins!"
       : "White Wins!";
-  const winnerColor = isTied ? r.GOLD : black > white ? r.BLACK : r.WHITE;
+  const winnerColor = isTied
+    ? r.GOLD
+    : blackScore > whiteScore
+      ? r.BLACK
+      : r.WHITE;
   const card = { x: 390, y: 350, width: 620, height: 350 };
 
   drawCard(card);
   drawCardTitle(card);
   drawWinner(winner, card, winnerColor);
-  drawScoresCard(card, black, white);
+  drawScoresCard(card, blackScore, whiteScore);
   drawRestart(card);
 };
 
