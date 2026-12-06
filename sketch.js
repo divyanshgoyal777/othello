@@ -77,6 +77,8 @@ const setup = () => {
     totalBlack: 32,
     black: 2,
     white: 2,
+    placedBlack: 2,
+    placedWhite: 2,
   };
 
   return {

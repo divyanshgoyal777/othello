@@ -13,19 +13,36 @@ const updateDiscs = (world) => {
 
   discs.black = count.black;
   discs.white = count.white;
+  discs.blackRemaining = discs.totalBlack - discs.placedBlack;
+  discs.whiteRemaining = discs.totalWhite - discs.placedWhite;
 };
 
 const handlePlayingState = (world, position) => {
-  const { game, gameState, directions, empty, players } = world;
+  const { game, gameState, directions, empty, players, discs } = world;
+
   updateDiscs(world);
 
   if (position === null || game.gameOver) {
-    gameState.current = gameState.startScreen;
-  } else if (isValidMove(game, position, directions, empty, players)) {
+    return;
+  }
+
+  if (isValidMove(game, position, directions, empty, players)) {
+    const currentPlayer = game.currentPlayer;
+
     game.hasPlayed = makeMove(game, position, directions, empty, players);
-    updateDiscs(world);
-    gameState.current = gameState.passTurn;
-    game.isInvalidMove = false;
+
+    if (game.hasPlayed) {
+      if (currentPlayer === players.black) {
+        discs.placedBlack++;
+      } else {
+        discs.placedWhite++;
+      }
+
+      updateDiscs(world);
+
+      gameState.current = gameState.passTurn;
+      game.isInvalidMove = false;
+    }
   } else {
     r.PlaySound(game.invalidMoveSound);
     game.isInvalidMove = true;
