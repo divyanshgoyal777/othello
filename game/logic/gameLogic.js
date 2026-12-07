@@ -1,8 +1,8 @@
 const { createGrid } = require("../board");
-const { checkDirection, getFlippableDiscs } = require("./directionLogic"); // vaishnavi
-const { isValidMove, makeMove } = require("./moveLogic"); // vaishnavi
-const { countDiscs } = require("./scoreLogic"); // divyansh
-const { hasValidMove, manageTurn } = require("./turnLogic"); // divyansh
+const { checkDirection, getFlippableDiscs } = require("./directionLogic");
+const { isValidMove, makeMove } = require("./moveLogic");
+const { countDiscs } = require("./scoreLogic");
+const { hasValidMove, manageTurn } = require("./turnLogic");
 
 const setDefaultDiscs = (grid, players) => {
   grid[3][3] = players.white;
