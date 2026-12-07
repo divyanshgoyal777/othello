@@ -38,7 +38,7 @@ const handlePlayingState = (world, position) => {
     gameState.current = gameState.passTurn;
     game.isInvalidMove = false;
   } else {
-    r.PlaySound(game.invalidMoveSound);
+    r.PlaySound(game.sounds.invalidMove);
     game.isInvalidMove = true;
   }
 };

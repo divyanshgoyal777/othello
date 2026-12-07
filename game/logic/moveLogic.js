@@ -22,7 +22,7 @@ const makeMove = (game, position, directions, empty, players) => {
 
   grid[row][col] = currentPlayer;
 
-  r.PlaySound(game.placeDiscSound);
+  r.PlaySound(game.sounds.placeDisc);
 
   game.placeDiscTime = r.GetTime();
 

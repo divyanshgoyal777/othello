@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { createGrid, calcBoardConfig } = require("./game/board");
+const { calcBoardConfig } = require("./game/board");
 const {
   handlePlayingState,
   handlePassTurn,
@@ -7,77 +7,38 @@ const {
 } = require("./game/statesHandler");
 const { getClickedCell } = require("./game/input");
 const { drawUI } = require("./game/gameUI");
-const { reset, setDefaultDiscs } = require("./game/logic/gameLogic");
+const { reset } = require("./game/logic/gameLogic");
+const { createConfig } = require("./game/config");
+const { loadTextures, loadSounds } = require("./game/assets");
+const { createGame, createGameState } = require("./game/game");
 
 const running = () => !r.WindowShouldClose();
 
-const setup = () => {
-  const screen = { width: 1400, height: 1050, fps: 60, title: "Othello" };
-  const board = { rows: 8, cols: 8, margin: 100 };
-  const players = { black: 1, white: 2 };
-  const empty = 0;
-  const directions = [
-    { row: -1, col: -1 },
-    { row: -1, col: 0 },
-    { row: -1, col: 1 },
-    { row: 0, col: -1 },
-    { row: 0, col: 1 },
-    { row: 1, col: -1 },
-    { row: 1, col: 0 },
-    { row: 1, col: 1 },
-  ];
-
-  calcBoardConfig(board, screen, 30);
-
+const initializeRaylib = (config) => {
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(screen.width, screen.height, screen.title);
-  r.SetTargetFPS(screen.fps);
+  r.InitWindow(config.screen.width, config.screen.height, config.screen.title);
+  r.SetTargetFPS(config.screen.fps);
   r.InitAudioDevice();
+};
 
-  const background = r.LoadTexture("./assets/background.png");
-  const grid = createGrid(board.rows, board.cols, empty);
+const setup = () => {
+  const config = createConfig();
 
-  setDefaultDiscs(grid, players);
+  calcBoardConfig(config.board, config.screen, 30);
+  initializeRaylib(config);
 
-  const game = {
-    grid,
-    currentPlayer: players.black,
-    gameOver: false,
-    hasPlayed: false,
-    isInvalidMove: false,
-    placeDiscSound: r.LoadSound("./sounds/placeDisc.wav"),
-    invalidMoveSound: r.LoadSound("./sounds/invalidMove.wav"),
-    blackScore: 2,
-    whiteScore: 2,
-  };
-
-  const gameState = {
-    startScreen: "start_screen",
-    playing: "playing",
-    passTurn: "pass_turn",
-    gameOver: "game_over",
-  };
+  const textures = loadTextures();
+  const sounds = loadSounds();
+  const game = createGame(config.board, config.players, config.empty, sounds);
+  const gameState = createGameState();
 
   gameState.current = gameState.startScreen;
 
-  const discs = {
-    discRadius: 30,
-    totalWhite: 32,
-    totalBlack: 32,
-    placedBlack: 2,
-    placedWhite: 2,
-  };
-
   return {
-    screen,
-    board,
-    players,
-    empty,
-    directions,
+    ...config,
     game,
-    discs,
     gameState,
-    background,
+    background: textures.background,
   };
 };
 
